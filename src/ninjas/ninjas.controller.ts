@@ -9,11 +9,13 @@ import {
   Post,
   Put,
   Query,
+  UseGuards,
   ValidationPipe,
 } from '@nestjs/common';
 import { CreateNinjaDto } from './dto/create-ninja.dto.js';
 import { UpdateNinjaDto } from './dto/update-ninja.dto.js';
 import { NinjasService } from './ninjas.service.js';
+import { BeltGuard } from '../belt/belt.guard.js';
 
 @Controller('ninjas')
 export class NinjasController {
@@ -27,7 +29,7 @@ export class NinjasController {
 
   // GET /ninjas/:id --> {...}
   @Get(':id')
-  getOneNinja(@Param('id',ParseIntPipe) id: number) {
+  getOneNinja(@Param('id', ParseIntPipe) id: number) {
     try {
       return this.ninjasService.getNinja(id);
     } catch (error) {
@@ -37,6 +39,7 @@ export class NinjasController {
 
   // POST /ninjas
   @Post()
+  @UseGuards(BeltGuard)
   createNinja(@Body(new ValidationPipe()) createNinjaDto: CreateNinjaDto) {
     return this.ninjasService.createNinja(createNinjaDto);
   }
